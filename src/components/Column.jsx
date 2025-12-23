@@ -1,4 +1,5 @@
 import styles from './Column.module.css'
+import Task from './Task'
 function Column(props) {
 
   return (
@@ -6,6 +7,7 @@ function Column(props) {
         <div className={styles.columnHeader}>
             {props.name}
         </div>
+        <Task title='title task'/>
     </div>
   )
 }

@@ -1,0 +1,30 @@
+.card {
+  border: 1.5px solid #0C7073;
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-top: 6px;
+  margin-bottom:6px;
+  margin-left:3px;
+  margin-right:3px;
+  background-color: transparent; 
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px); 
+  background-color: rgba(12, 112, 115, 0.05);
+}
+
+.taskText {
+  color: #0C7073;
+  font-size: 0.9rem;
+  overflow-wrap: break-word; 
+  word-wrap: break-word;
+  word-break: break-word;
+  display: block; 
+  flex: 1; 
+  padding-left: 10px;
+}
