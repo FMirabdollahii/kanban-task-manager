@@ -5,7 +5,7 @@ function App() {
 
   return (
     <>
-    <h1>this is a App commponet</h1>
+    <h1>KANBAN BOARD</h1>
     </>
   )
 }
