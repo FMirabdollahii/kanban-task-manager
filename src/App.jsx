@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect,useState } from 'react'
 import './App.css'
 import Column  from './components/Column'
 
@@ -10,12 +10,21 @@ function App() {
     <Column name={column}/>
   ))
 
+  const [tasks , setTasks] = useState(()=>{
+    const saved = localStorage.getItem('kanban-data');
+    return saved ? JSON.parse(saved): []
+  })
+  
+  useEffect(()=>{
+    localStorage.setItem('kanban-data' , JSON.stringify(tasks));
+  } , [tasks])
+
   return (
     <>
     <h1 className='board-title'>KANBAN BOARD</h1>
     <div className='columns-wrapper'>
       {NewColumn}
-    </div>
+    </div> 
 
     
     </>
