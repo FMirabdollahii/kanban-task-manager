@@ -12,8 +12,12 @@ function App() {
 
   return (
     <>
-    <h1>KANBAN BOARD</h1>
-    {NewColumn}
+    <h1 className='board-title'>KANBAN BOARD</h1>
+    <div className='columns-wrapper'>
+      {NewColumn}
+    </div>
+
+    
     </>
   )
 }

@@ -1,9 +1,12 @@
+import styles from './Column.module.css'
 function Column(props) {
 
   return (
-    <>
-    <h1>{props.name} Commponet</h1>
-    </>
+    <div className={styles.columnContainer} >
+        <div className={styles.columnHeader}>
+            {props.name}
+        </div>
+    </div>
   )
 }
 
