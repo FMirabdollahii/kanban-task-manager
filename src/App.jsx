@@ -1,4 +1,4 @@
-import { useEffect,useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 import Column  from './components/Column'
 
@@ -6,18 +6,19 @@ function App() {
 
   const [columns , setColumns] = useState(['To Do' , 'Doing' , 'Done' ])
 
-  const NewColumn = columns.map(column => (
-    <Column name={column}/>
-  ))
+  const [tasks , setTasks] = useState(['task1' , 'task2' , 'task3'])
 
-  const [tasks , setTasks] = useState(()=>{
-    const saved = localStorage.getItem('kanban-data');
-    return saved ? JSON.parse(saved): []
-  })
-  
-  useEffect(()=>{
-    localStorage.setItem('kanban-data' , JSON.stringify(tasks));
-  } , [tasks])
+
+  const handleAddNewTask = (newTask) => {
+    setTasks(prevTasks => [...prevTasks , newTask])
+  }
+
+  const NewColumn = columns.map(column => (
+    <Column 
+      name={column}
+      onAddTask={handleAddNewTask}
+      tasks={tasks} />
+  ))
 
   return (
     <>
@@ -25,8 +26,6 @@ function App() {
     <div className='columns-wrapper'>
       {NewColumn}
     </div> 
-
-    
     </>
   )
 }

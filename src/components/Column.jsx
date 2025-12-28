@@ -1,14 +1,26 @@
 import styles from './Column.module.css'
 import Task from './Task'
-function Column(props) {
+import AddTask from './AddTask'
+function Column({name , onAddTask , tasks}) {
+
+  const newTasks = tasks.map(task=>(
+    <Task
+      task={task}/>
+  ))
+
 
   return (
     <div className={styles.columnContainer} >
         <div className={styles.columnHeader}>
-            {props.name}
+            {name}
         </div>
-        <Task title='title task'/>
-    </div>
+
+        {newTasks}
+
+        <AddTask 
+          onSave={onAddTask}
+          columnName={name}/>
+  </div>
   )
 }
 

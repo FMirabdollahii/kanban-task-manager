@@ -3,17 +3,17 @@ function Task(props){
     return(
         <>
         <div className={styles.card}>
-            <span className={styles.taskText}>{props.title}</span>
+            <span className={styles.taskText}>{props.task}</span>
             
         </div>
-        <div className={styles.card}>
+        {/* <div className={styles.card}>
             <span className={styles.taskText}>{props.title}</span>
            
         </div>
         <div className={styles.card}>
             <span className={styles.taskText}>{props.title}</span>
             
-        </div>
+        </div> */}
         </>
         
     )
