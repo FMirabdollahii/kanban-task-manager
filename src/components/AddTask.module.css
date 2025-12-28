@@ -1,0 +1,230 @@
+/* ۱. لایه تیره پشت مودال */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* تیرگی پشت */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* مطمئن شدن از اینکه روی همه چیز هست */
+}
+
+/* ۲. جعبه اصلی مودال */
+.modalContent {
+  background-color: #E8D9C0; /* رنگ کرم تم شما */
+  padding: 30px;
+  border-radius: 20px;
+  width: 400px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 2px solid #0C7073;
+  animation: popIn 0.3s ease-out; /* انیمیشن باز شدن */
+}
+
+/* تکمیل استایل دکمه ضربدر */
+.closeX {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 28px; /* کمی بزرگتر برای دسترسی راحت‌تر */
+  color: rgba(12, 112, 115, 0.6); /* رنگ سبز کله‌غازی نیمه‌شفاف */
+  cursor: pointer;
+  line-height: 1;
+  transition: all 0.2s ease;
+  padding: 5px;
+}
+
+.closeX:hover {
+  color: #0C7073; /* پررنگ شدن در هاور */
+  transform: rotate(90deg); /* یک چرخش کوچک و جذاب */
+}
+
+/* ۴. استایل فرم و ورودی‌ها */
+.taskForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formTitle {
+  color: #0C7073;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+input, textarea {
+  padding: 10px;
+  border: 1px solid rgba(12, 112, 115, 0.3);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.5);
+  font-family: inherit;
+}
+
+/* ۵. دکمه Create پایین فرم */
+.createBtn {
+  margin-top: 10px;
+  padding: 12px;
+  background-color: #0C7073;
+  color: #E8D9C0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.createBtn:hover {
+  opacity: 0.9;
+}
+
+/* انیمیشن برای ظاهر شدن مودال مثل پاپ‌آپ */
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+
+/* استایل برچسب‌ها (Labels) */
+.taskForm label {
+  display: block;
+  margin-bottom: 5px;
+  margin-top: 10px;
+  color: #0C7073;
+  font-size: 0.9rem;
+  font-weight: 500; /* کمی ضخیم‌تر از متن عادی برای خوانایی */
+  letter-spacing: 0.3px;
+}
+
+/* استایل فیلد متن و ناحیه متنی */
+.taskForm input[type="text"],
+.taskForm textarea {
+  width: 100%; /* پر کردن عرض مودال */
+  padding: 12px;
+  border: 1.5px solid rgba(12, 112, 115, 0.2); /* خط بسیار ظریف */
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.6); /* سفید نیمه‌شفاف که با کرم پشت ترکیب می‌شود */
+  color: #0C7073;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400; /* نازک و شیک */
+  transition: all 0.3s ease;
+  outline: none; /* حذف خط آبی پیش‌فرض مرورگر */
+}
+
+/* حالت Focus (وقتی کاربر داخل فیلد کلیک می‌کند) */
+.taskForm input[type="text"]:focus,
+.taskForm textarea:focus {
+  border-color: #0C7073; /* پررنگ شدن حاشیه */
+  background-color: #ffffff; /* کاملاً سفید شدن برای تمرکز بهتر */
+  box-shadow: 0 0 0 3px rgba(12, 112, 115, 0.1); /* یک هاله بسیار محو دور فیلد */
+}
+
+/* استایل متن داخل فیلدها (Placeholder) */
+.taskForm input::placeholder,
+.taskForm textarea::placeholder {
+  color: rgba(12, 112, 115, 0.4); /* رنگ سبز خیلی کمرنگ */
+  font-size: 0.85rem;
+}
+
+/* جلوگیری از تغییر اندازه دستی textarea توسط کاربر به شکلی که مودال را بهم بریزد */
+.taskForm textarea {
+  resize: vertical; 
+  min-height: 100px;
+}
+
+.taskForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid rgba(12, 112, 115, 0.2);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #0C7073;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  outline: none;
+  
+  /* ۱. حذف آن سه خط پایین سمت راست */
+  resize: none; 
+
+  /* ۲. استایل اسکرول‌بار برای مرورگرهای مدرن (Chrome, Edge, Safari) */
+  scrollbar-width: thin; /* برای Firefox */
+  scrollbar-color: #0C7073 rgba(12, 112, 115, 0.1); /* برای Firefox */
+}
+
+/* استایل اسکرول‌بار برای Chrome, Safari و Edge */
+.taskForm textarea::-webkit-scrollbar {
+  width: 6px; /* باریک و ظریف */
+}
+
+.taskForm textarea::-webkit-scrollbar-track {
+  background: rgba(12, 112, 115, 0.05); /* رنگ پس‌زمینه اسکرول */
+  border-radius: 10px;
+}
+
+.taskForm textarea::-webkit-scrollbar-thumb {
+  background-color: #0C7073; /* رنگ لغزنده اسکرول (سبز کله‌غازی) */
+  border-radius: 10px;
+}
+
+.taskForm textarea::-webkit-scrollbar-thumb:hover {
+  background-color: #084d4f; /* رنگ تیره‌تر هنگام هاور */
+}
+
+/* ۱. استایل پایه برای هر دو فیلد (دقیقا مثل Description که دوست داشتی) */
+.taskForm input[type="text"],
+.taskForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid rgba(12, 112, 115, 0.2);
+  border-radius: 10px;
+  /* رنگ سفیدی که با کرمِ پشت ترکیب می‌شود */
+  background-color: rgba(255, 255, 255, 0.6) !important; 
+  color: #0C7073;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* ۲. این بخش جادویی است: مجبور کردن مرورگر به استفاده از همان رنگ انتخابی شما */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  /* استفاده از رنگ سفید مایل به کرم برای پر کردن خودکار */
+  -webkit-box-shadow: 0 0 0px 1000px #f0e6d6 inset !important;
+  -webkit-text-fill-color: #0C7073 !important;
+}
+
+/* ۳. حالت Focus برای هر دو یکسان باشد */
+.taskForm input:focus, 
+.taskForm textarea:focus {
+  background-color: #ffffff !important;
+  border-color: #0C7073;
+  box-shadow: 0 0 0 3px rgba(12, 112, 115, 0.1);
+}
+
+
+/* وقتی فیلد خطا دارد، حاشیه آن قرمز ملایم شود */
+.inputError {
+  border-color: #d32f2f !important; /* قرمز متناسب با تم */
+  background-color: #fff8f8 !important; /* پس‌زمینه خیلی کمرنگ قرمز */
+}
+
+/* متن پیام خطا */
+.errorText {
+  color: #d32f2f;
+  font-size: 0.75rem;
+  margin-top: -5px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
