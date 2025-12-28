@@ -12,10 +12,18 @@ function App() {
     setTasks(prevTasks => [...prevTasks , newTask])
   }
 
+  const deleteTask= (taskId)=> {
+    const updatedTasks = tasks.filter(task => task.id != taskId)
+    setTasks(updatedTasks)
+    console.log('deleteTask')
+
+  }
+
   const NewColumn = columns.map(column => (
     <Column 
       cardName={column}
       onAddTask={handleAddNewTask}
+      onDeletedTask={deleteTask}
       tasks={tasks.filter(task => task.label === column) } />
   ))
 

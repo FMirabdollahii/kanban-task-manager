@@ -1,11 +1,12 @@
 import styles from './Column.module.css'
 import Task from './Task'
 import AddTask from './AddTask'
-function Column({cardName , onAddTask , tasks}) {
+function Column({cardName , onAddTask , onDeletedTask , tasks }) {
 
   const newTasks = tasks.map(task=>(
     <Task
-      task={task.title}
+      task={task}
+      onDelete={onDeletedTask}
       />
   ))
 
