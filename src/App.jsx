@@ -5,8 +5,16 @@ function App() {
 
   const [columns , setColumns] = useState(['To Do' , 'Doing' , 'Done' ])
 
-  const [tasks , setTasks] = useState([])
+  const [tasks , setTasks] = useState(() =>{
+    const savedData = localStorage.getItem('kanban-tasks');
+    return savedData ? JSON.parse(savedData) : []
+})
 
+  useEffect(() =>{
+    localStorage.setItem('kanban-tasks' , JSON.stringify(tasks))
+    console.log('Data Saved to lcoalStorage')
+  } , [tasks])
+  
 
   const handleAddNewTask = (newTask) => {
     setTasks(prevTasks => [...prevTasks , newTask])
@@ -16,7 +24,6 @@ function App() {
     const updatedTasks = tasks.filter(task => task.id != taskId)
     setTasks(updatedTasks)
     console.log('deleteTask')
-
   }
 
   const NewColumn = columns.map(column => (
