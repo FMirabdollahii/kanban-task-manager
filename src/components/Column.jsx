@@ -7,6 +7,7 @@ function Column({cardName , onAddTask , onDeletedTask , tasks }) {
 
   const newTasks = tasks.map(task=>(
     <Task
+      key={task.id}
       task={task}
       onDelete={onDeletedTask}
       />
@@ -17,10 +18,16 @@ function Column({cardName , onAddTask , onDeletedTask , tasks }) {
         <div className={styles.columnHeader}>
             {cardName}
         </div>
+        <div className={styles.tasksContainer}>
+          {newTasks}
+        </div>
+        
 
-        {newTasks}
-
-      <button onClick={() => setShowModel(true)}>add</button>
+      <button 
+        onClick={() => setShowModel(true)}
+        className={styles.addTaskBtn}>
+        + Add Task 
+      </button>
        
        {showModal && (      
         <AddTask 

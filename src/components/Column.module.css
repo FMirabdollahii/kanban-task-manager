@@ -17,3 +17,31 @@
   font-size: 1.2rem;
   border-bottom: 2px solid #0C7073; 
 }
+
+.tasksContainer {
+  flex-grow: 1;
+  overflow-y: auto; 
+  padding: 10px;
+}
+.addTaskBtn {
+  width: 89%;
+  margin: 15px auto;
+  padding: 8px 0; 
+  background-color: transparent;
+  color: #0C7073;
+  border: 1px dashed rgba(12, 112, 115, 0.5); 
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 400; 
+  font-size: 0.85rem; 
+  transition: all 0.3s ease;
+}
+
+.addTaskBtn:hover {
+  background-color: #0C7073;
+  color: #E8D9C0;
+  border: 1px solid #0C7073; 
+  box-shadow: 0 3px 8px rgba(12, 112, 115, 0.15);
+}
+
