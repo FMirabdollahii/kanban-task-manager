@@ -16,7 +16,7 @@ function App() {
     <Column 
       cardName={column}
       onAddTask={handleAddNewTask}
-      tasks={tasks} />
+      tasks={tasks.filter(task => task.label === column) } />
   ))
 
   useEffect(()=> {
