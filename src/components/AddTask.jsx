@@ -1,7 +1,7 @@
 import { nanoid } from "nanoid"
 
 
-function AddTask({ onSave , card }){
+function AddTask({ onSave , card , onClose}){
     function handleSubmit(event){
 
         event.preventDefault()
@@ -16,6 +16,7 @@ function AddTask({ onSave , card }){
         }
 
         onSave(newTask)
+        onClose()
         event.target.reset()
     }
   return (
@@ -38,8 +39,10 @@ function AddTask({ onSave , card }){
         rows='5'
         />
 
-        <button type="submit" >Create Task</button>
+        <button type="submit">Create Task</button>
       </form>
+
+      <button onClick={onClose}>close</button>
     </>
     
   );
