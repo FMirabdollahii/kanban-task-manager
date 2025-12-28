@@ -1,12 +1,11 @@
-import { useState } from 'react'
+import { useEffect,useState } from 'react'
 import './App.css'
 import Column  from './components/Column'
-
 function App() {
 
   const [columns , setColumns] = useState(['To Do' , 'Doing' , 'Done' ])
 
-  const [tasks , setTasks] = useState(['task1' , 'task2' , 'task3'])
+  const [tasks , setTasks] = useState([])
 
 
   const handleAddNewTask = (newTask) => {
@@ -15,10 +14,14 @@ function App() {
 
   const NewColumn = columns.map(column => (
     <Column 
-      name={column}
+      cardName={column}
       onAddTask={handleAddNewTask}
       tasks={tasks} />
   ))
+
+  useEffect(()=> {
+    console.log(tasks)
+  }, [tasks])
 
   return (
     <>
