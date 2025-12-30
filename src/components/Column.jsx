@@ -35,13 +35,7 @@ function Column({cardName , onAddTask , onDeletedTask , tasks }) {
           card={cardName}
           onClose={() => setShowModel(false)}
           />
-          )}
-   
-        
-   
-       
-       
-       
+          )}   
   </div>
   )
 }

@@ -1,50 +1,121 @@
+/* --- Card Styles --- */
 .card {
   border: 1.5px solid #0C7073;
   border-radius: 10px;
   padding: 12px 15px;
-  margin-top: 6px;
-  margin-bottom:6px;
-  margin-left:3px;
-  margin-right:3px;
-  background-color: transparent; 
+  margin: 6px 3px;
+  background-color: transparent;
   display: flex;
-  justify-content: space-between; 
+  justify-content: space-between;
   align-items: center;
   transition: transform 0.2s;
 }
 
 .card:hover {
-  transform: translateY(-2px); 
+  transform: translateY(-2px);
   background-color: rgba(12, 112, 115, 0.05);
 }
 
 .taskText {
   color: #0C7073;
   font-size: 0.9rem;
-  overflow-wrap: break-word; 
-  word-wrap: break-word;
-  word-break: break-word;
-  display: block; 
-  flex: 1; 
+  overflow-wrap: break-word;
+  display: block;
+  flex: 1;
   padding-left: 10px;
 }
+
 .deleteBtn {
   background: none;
   border: none;
-  color: #0C7073; 
-  opacity: 0.4; 
+  color: #0C7073;
+  opacity: 0.4;
   cursor: pointer;
   display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 4px;
-  font-size: 0.9rem; 
   transition: all 0.2s ease;
-  border-radius: 4px;
 }
 
 .deleteBtn:hover {
-  opacity: 1; 
-  color: #d32f2f; 
-  background-color: rgba(211, 47, 47, 0.08); 
+  opacity: 1;
+  color: #d32f2f;
+  background-color: rgba(211, 47, 47, 0.08);
+}
+
+/* --- Modal Styles (Portaled) --- */
+.confirmOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* Tighter darkness */
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* Higher z-index for portal */
+}
+
+.confirmModalContent {
+  background-color: #E8D9C0;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 380px;
+  border: 2px solid #0C7073;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.confirmText {
+  color: #0C7073;
+  font-size: 1rem;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.confirmButtons {
+  display: flex;
+  gap: 12px;
+}
+
+.confirmButtons button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.deleteConfirmBtn {
+  background-color: #0C7073;
+  color: #E8D9C0;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.deleteConfirmBtn:hover {
+  background-color: #C65D52;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(163, 67, 67, 0.2);
+}
+
+.closeBtn {
+  background-color: transparent;
+  color: #0C7073;
+  border: 1.5px solid rgba(12, 112, 115, 0.4);
+}
+
+.closeBtn:hover {
+  background-color: rgba(12, 112, 115, 0.05);
+  transform: translateY(-2px);
+  border-color: #0C7073;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }
