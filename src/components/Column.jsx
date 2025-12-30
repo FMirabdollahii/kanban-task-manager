@@ -2,7 +2,7 @@ import { useState } from 'react'
 import styles from './Column.module.css'
 import Task from './Task'
 import AddTask from './AddTask'
-function Column({cardName , onAddTask , onDeletedTask , tasks }) {
+function Column({cardName , onAddTask , onDeletedTask , onMoveTask , tasks }) {
   const [showModal , setShowModel] = useState(false)
 
   const newTasks = tasks.map(task=>(
@@ -10,6 +10,7 @@ function Column({cardName , onAddTask , onDeletedTask , tasks }) {
       key={task.id}
       task={task}
       onDelete={onDeletedTask}
+      onMove={onMoveTask}
       />
   ))
 

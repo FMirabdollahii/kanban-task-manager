@@ -23,7 +23,7 @@ function AddTask({ onSave , card , onClose}){
           title: task,
           description:formData.get('description'),
           label:card
-        
+          
         }
         onSave(newTask)
         setError(false)

@@ -26,11 +26,26 @@ function App() {
     console.log('deleteTask')
   }
 
+  const moveTask = (taskId) =>{
+    setTasks(preveTasks => preveTasks.map(task => {
+      if(task.id === taskId){
+        let nextLabel;
+        if(task.label === 'To Do') nextLabel = 'Doing'
+        else if (task.label === 'Doing' ) nextLabel = 'Done'
+        else return task;
+
+        return{...task , label: nextLabel}
+      }
+      return task
+    }))
+  }
+
   const NewColumn = columns.map(column => (
     <Column 
       cardName={column}
       onAddTask={handleAddNewTask}
       onDeletedTask={deleteTask}
+      onMoveTask={moveTask}
       tasks={tasks.filter(task => task.label === column) } />
   ))
 

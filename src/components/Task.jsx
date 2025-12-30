@@ -3,7 +3,7 @@ import { FiTrash2 } from 'react-icons/fi';
 import { useState } from 'react';
 import { createPortal } from 'react-dom'; 
 
-function Task({ task, onDelete }) {
+function Task({ task, onDelete , onMove }) {
     const [showConfirm, setShowConfirm] = useState(false);
 
     // This is the modal content
@@ -37,6 +37,7 @@ function Task({ task, onDelete }) {
             <button className={styles.deleteBtn} onClick={() => setShowConfirm(true)}>
                 <FiTrash2 />
             </button>
+            <button onClick={() => onMove(task.id)}>move</button>
 
             {/* 2. Render the portal only if showConfirm is true */}
             {showConfirm && createPortal(modalContent, document.body)}
