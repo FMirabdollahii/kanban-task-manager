@@ -119,3 +119,44 @@
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
 }
+/* --- Move Button Styles --- */
+.moveBtn {
+  background: none;
+  border: none;
+  color: #0C7073;
+  opacity: 0.5;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: all 0.2s ease;
+  /* Space between move and delete icons */
+  margin-right: 4px; 
+}
+
+.moveBtn:hover {
+  opacity: 1;
+  /* Move slightly right on hover to suggest progression */
+  transform: translateX(3px); 
+  color: #074d4f;
+}
+
+.completedIcon {
+  color: #0C7073;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+}
+
+/* Text decoration for tasks in the 'Done' column */
+.textDone {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Container for action buttons on the right side of the card */
+.actions {
+  display: flex;
+  align-items: center;
+}

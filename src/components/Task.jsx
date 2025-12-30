@@ -1,10 +1,13 @@
 import styles from './Task.module.css';
-import { FiTrash2 } from 'react-icons/fi';
+import { FiTrash2 , FiArrowRightCircle , FiCheckCircle } from 'react-icons/fi';
 import { useState } from 'react';
 import { createPortal } from 'react-dom'; 
 
 function Task({ task, onDelete , onMove }) {
     const [showConfirm, setShowConfirm] = useState(false);
+    
+    // ... Inside the Task component
+    const isDone = task.label === 'Done'
 
     // This is the modal content
     const modalContent = (
@@ -33,12 +36,27 @@ function Task({ task, onDelete , onMove }) {
 
     return (
         <div className={styles.card}>
-            <span className={styles.taskText}>{task.title}</span>
-            <button className={styles.deleteBtn} onClick={() => setShowConfirm(true)}>
-                <FiTrash2 />
-            </button>
-            <button onClick={() => onMove(task.id)}>move</button>
+            <div style={{display: 'flex' , alignItems: 'center' , flex:1}}>
+                {isDone ? (
+                    <div className={styles.completedIcon}>
+                        <FiCheckCircle size={18}/>
+                    </div>
+                ): (
+                    <button className={styles.moveBtn} onClick={() => onMove(task.id)}>
+                        <FiArrowRightCircle size={18}/>
+                    </button>
+                )}
 
+                <span className={`${styles.taskText} ${isDone ? styles.textDone : ''}`}>
+                    {task.title}
+                </span>
+            </div>
+
+            <div className={styles.actions}>
+                <button className={styles.deleteBtn} onClick={() => setShowConfirm(true)}>
+                   <FiTrash2 size={16} />
+                </button>
+            </div>
             {/* 2. Render the portal only if showConfirm is true */}
             {showConfirm && createPortal(modalContent, document.body)}
         </div>
