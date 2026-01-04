@@ -1,16 +1,18 @@
 import styles from './Task.module.css';
+import AddTask from './AddTask';
 import { FiTrash2 , FiArrowRightCircle , FiCheckCircle } from 'react-icons/fi';
 import { useState } from 'react';
 import { createPortal } from 'react-dom'; 
 
-function Task({ task, onDelete , onMove }) {
+function Task({ task, onDelete , onMove  , onEdit}) {
     const [showConfirm, setShowConfirm] = useState(false);
+    const [showModal , setShowModel] = useState(false)
     
     // ... Inside the Task component
     const isDone = task.label === 'Done'
 
     // This is the modal content
-    const modalContent = (
+    const modalDeleteContent = (
         <div className={styles.confirmOverlay}>
             <div className={styles.confirmModalContent}> 
                 <h3 className={styles.formTitle}>Delete Task?</h3>
@@ -32,10 +34,20 @@ function Task({ task, onDelete , onMove }) {
                 </div>
             </div>
         </div>
-    );
+    )
+
+    const modalEditeContent=(
+         <AddTask 
+          onEdit={onEdit}
+          card={task.label}
+          editTask={task}
+          onClose={() => setShowModel(false)}
+        />
+    )
 
     return (
-        <div className={styles.card}>
+      <>
+        <div onClick={() => setShowModel(true)} className={styles.card}>
             <div style={{display: 'flex' , alignItems: 'center' , flex:1}}>
                 {isDone ? (
                     <div className={styles.completedIcon}>
@@ -53,13 +65,20 @@ function Task({ task, onDelete , onMove }) {
             </div>
 
             <div className={styles.actions}>
-                <button className={styles.deleteBtn} onClick={() => setShowConfirm(true)}>
+                <button className={styles.deleteBtn} 
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        setShowConfirm(true)
+                    }}>
                    <FiTrash2 size={16} />
                 </button>
             </div>
-            {/* 2. Render the portal only if showConfirm is true */}
-            {showConfirm && createPortal(modalContent, document.body)}
+            {/* 2. Render the portal only if showConfirm is true */} 
+     
         </div>
+        {showConfirm && createPortal(modalDeleteContent, document.body)}
+        {showModal && createPortal( modalEditeContent , document.body )}
+    </>
     );
 }
 

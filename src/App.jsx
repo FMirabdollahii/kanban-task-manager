@@ -16,14 +16,19 @@ function App() {
   } , [tasks])
   
 
-  const handleAddNewTask = (newTask) => {
+  const addTask = (newTask) => {
     setTasks(prevTasks => [...prevTasks , newTask])
   }
+
+  const editTask = (editTask)=> {
+    const updatedTasks = tasks.map(task => task.id === editTask.id ? editTask : task )
+    setTasks(updatedTasks)
+    console.log('editTask')
+}
 
   const deleteTask= (taskId)=> {
     const updatedTasks = tasks.filter(task => task.id != taskId)
     setTasks(updatedTasks)
-    console.log('deleteTask')
   }
 
   const moveTask = (taskId) =>{
@@ -43,9 +48,10 @@ function App() {
   const NewColumn = columns.map(column => (
     <Column 
       cardName={column}
-      onAddTask={handleAddNewTask}
+      onAddTask={addTask}
       onDeletedTask={deleteTask}
       onMoveTask={moveTask}
+      onEditTask={editTask}
       tasks={tasks.filter(task => task.label === column) } />
   ))
 

@@ -3,29 +3,32 @@ import { nanoid } from "nanoid"
 import styles from './AddTask.module.css'
 
 
-function AddTask({ onSave , card , onClose}){
+function AddTask({ onSave= ()=>{} ,onEdit= ()=>{} , editTask= null ,card , onClose}){
     const [error , setError] = useState(false)
+    const isEdit = Boolean(editTask)
+
+
     function handleSubmit(event){
 
         event.preventDefault()
         const formData = new FormData(event.target)
-        const task = formData.get('task')
+        const title = formData.get('title')
 
 
 
-        if(!task || !task.trim()){
+        if(!title || !title.trim()){
           setError(true)
           return
         }
 
-        const newTask = {
-          id: nanoid(),
-          title: task,
+        const Task = {
+          id: isEdit? editTask.id: nanoid(),
+          title: title,
           description:formData.get('description'),
-          label:card
+          label:isEdit?formData.get('label') : card
           
         }
-        onSave(newTask)
+        isEdit ? onEdit(Task): onSave(Task)
         setError(false)
         onClose()
         event.target.reset()
@@ -36,13 +39,14 @@ function AddTask({ onSave , card , onClose}){
         <button className={styles.closeX} onClick={onClose}>&times;</button>
         <form onSubmit={handleSubmit} className={styles.taskForm} noValidate>
 
-        <h2 className={styles.formTitle}>New Task in {card} List</h2>
-        <label htmlFor="task">Task:</label>
+        <h2 className={styles.formTitle}>{isEdit? `Edit  ${editTask.title}`:`New Task in ${card} List`} </h2>
+        <label htmlFor="title">Task:</label>
         <input
-         name='task'
-         id='task'  
-         type="text"   
-         placeholder='What do you do today?'
+         name='title'
+         id='title'  
+         type="text" 
+         defaultValue={isEdit? editTask.title : undefined}
+         placeholder={!isEdit? 'What do you do today' : undefined}
          />
 
         {error && <p className={styles.errorText}>Please enter a task</p> }
@@ -51,11 +55,30 @@ function AddTask({ onSave , card , onClose}){
         <textarea 
         name="description" 
         id="description"
-        placeholder="Enter more details about this task..."
+        defaultValue={isEdit? editTask.description : undefined}
+        placeholder={!isEdit? "Enter more details about this task..." : undefined}
         rows='5'
         />
+        <div className={styles.actionRow}>
+          {isEdit && (
+            <div className={styles.selectWrapper}>
+            <label htmlFor="label">Move to Column:</label>
 
-        <button type="submit" className={styles.createBtn} >Create Task</button>
+             <select 
+               name="label" 
+               id="label" 
+               className={styles.glassSelect}
+               defaultValue={editTask.label}
+             >
+               <option value="To Do">To Do</option>
+               <option value="Doing">Doing</option>
+               <option value="Done">Done</option>
+             </select>
+             </div>
+          )}
+
+          <button type="submit" className={styles.glassSubmitBtn} >{isEdit? 'Update Task':'Create Task'}</button>
+        </div>
         </form>
       </div>
     </div>
