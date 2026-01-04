@@ -3,7 +3,7 @@ import './App.css'
 import Column  from './components/Column'
 function App() {
 
-  const [columns , setColumns] = useState(['To Do' , 'Doing' , 'Done' ])
+  const columns  = ['To Do' , 'Doing' , 'Done' ]
 
   const [tasks , setTasks] = useState(() =>{
     const savedData = localStorage.getItem('kanban-tasks');

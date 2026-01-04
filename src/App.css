@@ -1,6 +1,5 @@
 /* App.css */
 
-/* تیتر اصلی بالا سمت چپ */
 .board-title {
   color: #E8D9C0;
   font-family: 'Inter', sans-serif;
@@ -14,6 +13,6 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 60px;               /* فاصله بین مستطیل‌های بزرگ */
+  gap: 60px;               
   padding: 40px;
 }
