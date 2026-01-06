@@ -6,6 +6,10 @@ import styles from './AddTask.module.css'
 function AddTask({ onSave= ()=>{} ,onEdit= ()=>{} , editTask= null ,card , onClose}){
     const [error , setError] = useState(false)
     const isEdit = Boolean(editTask)
+    // Toggles the visibility of the custom column selector
+    const [isOpen , setIsOpen] = useState(false)
+    // Initializes the selected value based on the context (Edit mode vs. Create mode)
+    const [selectedLabel , setSelectedLabel] = useState(isEdit? editTask.label : card)
 
 
     function handleSubmit(event){
@@ -25,7 +29,7 @@ function AddTask({ onSave= ()=>{} ,onEdit= ()=>{} , editTask= null ,card , onClo
           id: isEdit? editTask.id: nanoid(),
           title: title,
           description:formData.get('description'),
-          label:isEdit?formData.get('label') : card
+          label:selectedLabel
           
         }
         isEdit ? onEdit(Task): onSave(Task)
@@ -33,6 +37,33 @@ function AddTask({ onSave= ()=>{} ,onEdit= ()=>{} , editTask= null ,card , onClo
         onClose()
         event.target.reset()
     }
+
+    const labelSelector = (
+      <div className={styles.customSelectWrapper}>
+        <label>Move to:</label>
+          <div 
+            className={styles.customSelect}
+            onClick={() => setIsOpen(!isOpen)} >
+            {selectedLabel}
+            <span className={styles.arrow}>{isOpen ? '▲' : '▼'}</span>
+          </div>
+          {isOpen && (
+            <ul className={styles.selectOptions}>
+              {['To Do' , 'Doing' , 'Done'].map((label)=> (
+                <li
+                  key={label}
+                  onClick={() =>{
+                    setSelectedLabel(label);
+                    setIsOpen(false)
+                  }}>
+                    {label}
+                </li>
+              ))}
+            </ul>
+          )}
+        <input type="hidden" name="label" value={selectedLabel} />
+      </div>
+    )
   return (
     <div className={styles.modalOverlay}>
       <div className={styles.modalContent}>
@@ -60,23 +91,7 @@ function AddTask({ onSave= ()=>{} ,onEdit= ()=>{} , editTask= null ,card , onClo
         rows='5'
         />
         <div className={styles.actionRow}>
-          {isEdit && (
-            <div className={styles.selectWrapper}>
-            <label htmlFor="label">Move to Column:</label>
-
-             <select 
-               name="label" 
-               id="label" 
-               className={styles.glassSelect}
-               defaultValue={editTask.label}
-             >
-               <option value="To Do">To Do</option>
-               <option value="Doing">Doing</option>
-               <option value="Done">Done</option>
-             </select>
-             </div>
-          )}
-
+          {isEdit && (labelSelector)}
           <button type="submit" className={styles.glassSubmitBtn} >{isEdit? 'Update Task':'Create Task'}</button>
         </div>
         </form>
