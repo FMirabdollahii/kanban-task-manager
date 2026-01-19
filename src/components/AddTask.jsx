@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { nanoid } from "nanoid"
+import SubtaskManager from "./SubtaskManager"
 import styles from './AddTask.module.css'
 
 
@@ -10,6 +11,8 @@ function AddTask({ onSave= ()=>{} ,onEdit= ()=>{} , editTask= null ,card , onClo
     const [isOpen , setIsOpen] = useState(false)
     // Initializes the selected value based on the context (Edit mode vs. Create mode)
     const [selectedLabel , setSelectedLabel] = useState(isEdit? editTask.label : card)
+
+    const [subtasks , setSubtasks] = useState(isEdit ? editTask.subtasks : [])
 
 
     function handleSubmit(event){
@@ -29,9 +32,10 @@ function AddTask({ onSave= ()=>{} ,onEdit= ()=>{} , editTask= null ,card , onClo
           id: isEdit? editTask.id: nanoid(),
           title: title,
           description:formData.get('description'),
-          label:selectedLabel
-          
+          label:selectedLabel,
+          subtasks:subtasks
         }
+
         isEdit ? onEdit(Task): onSave(Task)
         setError(false)
         onClose()
@@ -90,10 +94,16 @@ function AddTask({ onSave= ()=>{} ,onEdit= ()=>{} , editTask= null ,card , onClo
         placeholder={!isEdit? "Enter more details about this task..." : undefined}
         rows='5'
         />
+
+        <SubtaskManager
+          subtasks={subtasks} 
+          setSubtasks={setSubtasks}/>
+
         <div className={styles.actionRow}>
           {isEdit && (labelSelector)}
           <button type="submit" className={styles.glassSubmitBtn} >{isEdit? 'Update Task':'Create Task'}</button>
         </div>
+        
         </form>
       </div>
     </div>
