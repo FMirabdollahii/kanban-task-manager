@@ -1,18 +1,165 @@
-/* App.css */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================
+   HEADER LAYOUT (ONE-LINE ALIGNMENT)
+   ========================================== */
+
+.board-header {
+  display: flex;
+  align-items: center; /* تراز کردن دقیق هر دو در یک خط افقی */
+  justify-content: flex-start;
+  /* ۴۰ پیکسل فاصله از بالا، ۵۰ پیکسل فاصله معقول از سمت چپ سایت */
+  padding: 40px 50px 20px 50px; 
+  width: 100%;
+  position: relative;
+}
 
 .board-title {
   color: #E8D9C0;
   font-family: 'Inter', sans-serif;
-  padding: 40px 0 0 50px;
-  font-size: 1rem;
+  font-size: 1.1rem;
   letter-spacing: 1px;
   text-transform: uppercase;
-  margin-left: 20px;
+  margin: 0; /* حذف marginهای پیش‌فرض h1 مرورگر */
+  line-height: 1; /* هم‌ترازی دقیق ارتفاع فونت با سرچ‌باکس */
+  white-space: nowrap;
 }
+
+/* ==========================================
+   SEARCH BOX STYLING (CENTERED)
+   ========================================== */
+
+.search-wrapper {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* قرارگیری دقیق در مرکز بدون خراب کردن هم‌ترازی عنوان */
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  padding: 10px 40px 10px 18px;
+  border-radius: 20px;
+  border: 1.5px solid #E8D9C0;
+  background-color: rgba(232, 217, 192, 0.15);
+  color: #E8D9C0;
+  outline: none;
+  font-size: 14px;
+  width: 380px;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: rgba(232, 217, 192, 0.7);
+}
+
+.search-input:focus {
+  background-color: rgba(232, 217, 192, 0.25);
+  box-shadow: 0 0 10px rgba(232, 217, 192, 0.2);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: #E8D9C0;
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.clear-search-btn:hover {
+  opacity: 1;
+}
+
+/* ==========================================
+   COLUMNS WRAPPER & NO RESULTS
+   ========================================== */
+
 .columns-wrapper {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 60px;               
+  gap: 60px;
   padding: 40px;
+}
+
+.no-results {
+  margin-top: 60px;
+  font-size: 1.1rem;
+  color: #E8D9C0;
+  opacity: 0.8;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   NO SEARCH RESULTS (EMPTY STATE)
+   ========================================== */
+
+.no-results-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  width: 100%;
+}
+
+.no-results-card {
+  background: rgba(232, 217, 192, 0.08);
+  border: 1.5px dashed rgba(232, 217, 192, 0.3);
+  border-radius: 16px;
+  padding: 40px 50px;
+  text-align: center;
+  max-width: 420px;
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.no-results-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.no-results-card h3 {
+  color: #E8D9C0;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.no-results-card p {
+  color: rgba(232, 217, 192, 0.75);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.no-results-card p span {
+  color: #E8D9C0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

@@ -63,12 +63,12 @@ const filteredTasks = tasks.filter((task) => {
 
   const NewColumn = columns.map(column => (
     <Column 
+      key={column}
       cardName={column}
       onAddTask={addTask}
       onDeletedTask={deleteTask}
       onMoveTask={moveTask}
       onEditTask={editTask}
-     // Change tasks.filter to filteredTasks.filter
      tasks={filteredTasks.filter(task => task.label === column)}/>
   ))
 
@@ -78,30 +78,41 @@ const filteredTasks = tasks.filter((task) => {
 
   return (
     <>
-    <h1 className='board-title'>KANBAN BOARD</h1>
+      <header className="board-header">
+        <h1 className="board-title">KANBAN BOARD</h1>
 
-    {/* Center Section: Search Input */}
-    <div className="search-wrapper">
-      <input
-        type="text"
-        placeholder="Search tasks..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        className="search-input"
-      />
-      {searchTerm && (
-        <button
-          type="button"
-          className="clear-search-btn"
-          onClick={() => setSearchTerm('')}
-        >
-          ✕
-        </button>
+        <div className="search-wrapper">
+          <input
+            type="text"
+            placeholder="Search tasks..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="search-input"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              className="clear-search-btn"
+              onClick={() => setSearchTerm('')}
+            >
+              ✕
+            </button>
+          )}
+        </div>
+      </header>
+
+      <div className='columns-wrapper'>
+        {searchTerm && filteredTasks.length === 0 ? (
+        <div className="no-results-card">
+          <span className="no-results-icon">🔎</span>
+          <h3>No Tasks Found</h3>
+          <p>We couldn't find any task matching "<span>{searchTerm}</span>"</p>
+        </div>
+      ) : (
+        /* در غیر این صورت، ستون‌های عادی نمایش داده می‌شوند */
+        NewColumn
       )}
-    </div>
-    <div className='columns-wrapper'>
-      {NewColumn}
-    </div> 
+      </div> 
     </>
   )
 }
