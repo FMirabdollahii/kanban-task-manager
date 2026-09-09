@@ -5,6 +5,8 @@ function App() {
 
   const columns  = ['To Do' , 'Doing' , 'Done' ]
 
+  const [searchTerm, setSearchTerm] = useState('')
+
   const [tasks , setTasks] = useState(() =>{
     const savedData = localStorage.getItem('kanban-tasks');
     return savedData ? JSON.parse(savedData) : []
@@ -45,6 +47,20 @@ function App() {
     }))
   }
 
+  // Search logic: Filter by title, description, and subtasks
+const query = searchTerm.trim().toLowerCase()
+const filteredTasks = tasks.filter((task) => {
+  if (!query) return true
+
+  const matchTitle = task.title?.toLowerCase().includes(query)
+  const matchDesc = task.description?.toLowerCase().includes(query)
+  const matchSubtasks = task.subtasks?.some((sub) =>
+    sub.title?.toLowerCase().includes(query)
+  )
+
+  return matchTitle || matchDesc || matchSubtasks
+})
+
   const NewColumn = columns.map(column => (
     <Column 
       cardName={column}
@@ -52,7 +68,8 @@ function App() {
       onDeletedTask={deleteTask}
       onMoveTask={moveTask}
       onEditTask={editTask}
-      tasks={tasks.filter(task => task.label === column) } />
+     // Change tasks.filter to filteredTasks.filter
+     tasks={filteredTasks.filter(task => task.label === column)}/>
   ))
 
   useEffect(()=> {
@@ -62,6 +79,26 @@ function App() {
   return (
     <>
     <h1 className='board-title'>KANBAN BOARD</h1>
+
+    {/* Center Section: Search Input */}
+    <div className="search-wrapper">
+      <input
+        type="text"
+        placeholder="Search tasks..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        className="search-input"
+      />
+      {searchTerm && (
+        <button
+          type="button"
+          className="clear-search-btn"
+          onClick={() => setSearchTerm('')}
+        >
+          ✕
+        </button>
+      )}
+    </div>
     <div className='columns-wrapper'>
       {NewColumn}
     </div> 
