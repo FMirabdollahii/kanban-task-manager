@@ -4,15 +4,10 @@
   padding: 0;
 }
 
-/* ==========================================
-   HEADER LAYOUT (ONE-LINE ALIGNMENT)
-   ========================================== */
-
 .board-header {
   display: flex;
-  align-items: center; /* تراز کردن دقیق هر دو در یک خط افقی */
+  align-items: center; 
   justify-content: flex-start;
-  /* ۴۰ پیکسل فاصله از بالا، ۵۰ پیکسل فاصله معقول از سمت چپ سایت */
   padding: 40px 50px 20px 50px; 
   width: 100%;
   position: relative;
@@ -24,19 +19,15 @@
   font-size: 1.1rem;
   letter-spacing: 1px;
   text-transform: uppercase;
-  margin: 0; /* حذف marginهای پیش‌فرض h1 مرورگر */
-  line-height: 1; /* هم‌ترازی دقیق ارتفاع فونت با سرچ‌باکس */
+  margin: 0; 
+  line-height: 1; 
   white-space: nowrap;
 }
-
-/* ==========================================
-   SEARCH BOX STYLING (CENTERED)
-   ========================================== */
 
 .search-wrapper {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%); /* قرارگیری دقیق در مرکز بدون خراب کردن هم‌ترازی عنوان */
+  transform: translateX(-50%); 
   display: flex;
   align-items: center;
 }
@@ -79,9 +70,6 @@
   opacity: 1;
 }
 
-/* ==========================================
-   COLUMNS WRAPPER & NO RESULTS
-   ========================================== */
 
 .columns-wrapper {
   display: flex;
@@ -101,9 +89,6 @@
   letter-spacing: 0.5px;
 }
 
-/* ==========================================
-   NO SEARCH RESULTS (EMPTY STATE)
-   ========================================== */
 
 .no-results-container {
   display: flex;
@@ -162,4 +147,23 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.theme-toggle-btn {
+  margin-left: auto;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-color);
+  padding: 8px 16px;
+  border-radius: 20px; 
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+}
+
+.theme-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
 }

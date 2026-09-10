@@ -7,15 +7,31 @@ function App() {
 
   const [searchTerm, setSearchTerm] = useState('')
 
+  const [darkMode, setDarkMode] = useState(() => {
+   const savedTheme = localStorage.getItem('kanban-theme')
+   return savedTheme ? JSON.parse(savedTheme) : true
+  })
+
   const [tasks , setTasks] = useState(() =>{
     const savedData = localStorage.getItem('kanban-tasks');
     return savedData ? JSON.parse(savedData) : []
-})
+  })
 
   useEffect(() =>{
     localStorage.setItem('kanban-tasks' , JSON.stringify(tasks))
     console.log('Data Saved to lcoalStorage')
   } , [tasks])
+
+  useEffect(() => {
+  if (darkMode) {
+    document.documentElement.setAttribute('data-theme', 'dark')
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light')
+  }
+  localStorage.setItem('kanban-theme', JSON.stringify(darkMode))
+  }, [darkMode])
+
+  const toggleTheme = () => setDarkMode(prev => !prev)
   
 
   const addTask = (newTask) => {
@@ -99,6 +115,14 @@ const filteredTasks = tasks.filter((task) => {
             </button>
           )}
         </div>
+         <button 
+  type="button"
+  className="theme-toggle-btn" 
+  onClick={toggleTheme}
+  title="Toggle Theme"
+>
+  <span className="theme-text">{darkMode ? 'LIGHT' : 'DARK'}</span>
+</button>
       </header>
 
       <div className='columns-wrapper'>
@@ -109,7 +133,6 @@ const filteredTasks = tasks.filter((task) => {
           <p>We couldn't find any task matching "<span>{searchTerm}</span>"</p>
         </div>
       ) : (
-        /* در غیر این صورت، ستون‌های عادی نمایش داده می‌شوند */
         NewColumn
       )}
       </div> 
